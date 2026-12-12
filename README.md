@@ -66,6 +66,17 @@ herramienta de generación…) y después te da los prompts del **entorno 360 eq
 **backplate**, alineados entre sí y preparados para pasarlos por myHDRI, junto con una lista de
 comprobación y los ajustes orientativos para 3ds Max + Arnold.
 
+**Cómo se usa:** descárgalo y dáselo a una IA de chat (adjunta el archivo o pega su contenido). Esa IA es la
+que te guía: te pregunta, te explica y te escribe los prompts. El chat no crea las imágenes; para eso:
+
+| Qué | IAs que lo hacen de verdad (diciembre de 2026) |
+|---|---|
+| Ejecutar el kit | Cualquier IA de chat actual: Claude, ChatGPT, Gemini, Copilot, Le Chat… |
+| Esfera 360 equirectangular 2:1 | Blockade Labs Skybox AI (hasta 8K, HDRI en planes de pago), Hyper3D OmniCraft (EXR 32 bits) o, en local, ComfyUI con Qwen Image 360 Panorama, Flux + LoRA 360 o HunyuanWorld. ChatGPT sirve para bocetos (~2048×1024). Midjourney, Firefly o Leonardo no garantizan un equirect válido. |
+| Backplate fijo | Cualquier generador de imagen fotorrealista. |
+| Backplate en secuencia | Runway, Kling, Veo, Sora, Luma o Wan (imagen a vídeo). |
+| Esfera animada | Sin herramientas fiables todavía: usa una esfera fija. |
+
 ## Creado por
 
 <picture>

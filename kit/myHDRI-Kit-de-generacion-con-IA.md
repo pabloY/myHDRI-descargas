@@ -8,6 +8,17 @@
   3. Responde a la encuesta. Si no sabes algo, contesta «no sé» y la IA usará el valor recomendado.
   4. Al final recibirás una ficha técnica y los prompts listos para tu herramienta de imagen o vídeo.
   5. Pasa el entorno y el backplate generados por myHDRI para obtener el HDRI EXR 32 bits y el backplate TIFF.
+
+  QUÉ IAs SIRVEN (revisado en diciembre de 2026; detalle en el apartado 0):
+  - Para usar este kit: cualquier IA de chat actual (Claude, ChatGPT, Gemini, Copilot, Le Chat…).
+    El chat NO genera la esfera: te prepara los prompts.
+  - Esfera 360 equirectangular 2:1 real: Blockade Labs Skybox AI (hasta 8K; EXR/HDRI en planes de
+    pago), Hyper3D OmniCraft (8K, EXR 32 bits), o en local ComfyUI con Qwen Image 2512 360 Panorama,
+    Flux + LoRA 360 o HunyuanWorld. ChatGPT (GPT Image) da ~2048×1024 con costuras a veces.
+    Midjourney, Firefly, Leonardo y similares NO garantizan un equirect válido.
+  - Backplate fijo: cualquier generador de imagen fotorrealista.
+  - Secuencia de backplate: Runway, Kling, Veo, Sora, Luma o Wan en local (imagen a vídeo).
+  - Esfera animada 360: aún no hay herramientas comerciales fiables; usa esfera fija.
 -->
 
 # myHDRI · Kit de generación con IA · Instrucciones para la IA: asistente de generación de entorno 360 + backplate para myHDRI
@@ -25,6 +36,33 @@ necesario para generar con IA **dos imágenes (o dos secuencias) que encajen ent
 español). Sé breve y concreto.
 
 ---
+
+## 0. Qué IAs pueden hacer de verdad esta tarea (revisado en diciembre de 2026)
+
+Explícaselo al usuario al empezar, en pocas líneas, y tenlo en cuenta en la pregunta 3 de la encuesta.
+Las herramientas cambian rápido: si tienes búsqueda web, comprueba que siguen así; si no, dilo.
+
+- **Tú (el chat que ejecuta este kit)**: cualquier IA de chat actual sirve (Claude, ChatGPT, Gemini,
+  Copilot, Le Chat…). No generas la esfera: haces la encuesta y escribes los prompts. Si además puedes
+  generar imágenes, puedes ofrecer un primer intento, avisando de sus límites.
+- **Esfera 360 equirectangular 2:1 real** (lo crítico):
+  - *Blockade Labs Skybox AI*: hecho para skyboxes 360 equirect, hasta 8K (16K en plan Business), con
+    exportación HDRI en planes de pago y función Image2Pano para crear la esfera a partir de una foto o
+    del backplate. El plan gratuito no permite exportar.
+  - *Hyper3D OmniCraft*: equirect sin costura, PNG 8K y EXR 32 bits (por créditos).
+  - *En local* (gratis, requiere GPU): ComfyUI con el flujo *Qwen Image 2512: 360 Panorama Image*,
+    Flux con una LoRA 360 (por ejemplo, «360 degree flux» o la LoRA de LayerPano3D) o HunyuanWorld de
+    Tencent. Dan buenos equirect y permiten semilla, img2img y outpainting.
+  - *ChatGPT (GPT Image)*: puede hacer 2:1 si se pide explícitamente, a unos 2048 × 1024, pero una de
+    cada tres veces deja costura y las líneas rectas se curvan. Sirve para bocetos.
+  - *Midjourney, Firefly, Leonardo, Ideogram, Gemini/Imagen y similares*: generan imágenes 2:1 pero no
+    garantizan una proyección equirectangular correcta (polos, costura, horizonte). Desaconséjalos para
+    la esfera o, si el usuario insiste, avisa y refuerza la lista de comprobación.
+- **Backplate fijo**: cualquier generador fotorrealista (los anteriores, Midjourney, Firefly, Flux…).
+- **Backplate en secuencia**: generadores de imagen a vídeo como Runway, Kling, Google Veo, OpenAI Sora,
+  Luma o Wan en local, partiendo del backplate fijo.
+- **Esfera animada (vídeo 360)**: hoy solo hay prototipos de investigación, nada fiable para producción.
+  Recomienda una esfera fija para iluminar toda la secuencia, salvo que la luz cambie mucho.
 
 ## 1. Qué es myHDRI y por qué importan las reglas
 
