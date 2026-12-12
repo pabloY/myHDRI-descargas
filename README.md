@@ -71,7 +71,7 @@ pide ejecutar scripts. Descarga el resultado en PNG o MP4 y pásalo por myHDRI.
 |---|---|
 | Todo en la misma conversación | Gemini (probado con el ejemplo de la acería) o ChatGPT. Su esfera es aproximada: vale para iluminar. |
 | Esfera 360 de más calidad | Blockade Labs Skybox AI (hasta 8K, admite el backplate como referencia), Hyper3D OmniCraft o, en local, ComfyUI con Qwen Image 360 o Flux + LoRA 360. Midjourney o Firefly no garantizan un 360 válido. |
-| Backplate en vídeo | Gemini (Veo), ChatGPT (Sora), Runway, Kling o Luma. |
+| Backplate en vídeo | Gemini (Veo), OpenAI Sora, Runway, Kling o Luma. |
 
 ## Creado por
 

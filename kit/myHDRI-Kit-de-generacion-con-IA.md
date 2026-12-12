@@ -12,7 +12,7 @@
     Su esfera es aproximada: vale para iluminar, no para reflejos de espejo perfectos.
   - Esfera 360 de más calidad: Blockade Labs Skybox AI (hasta 8K, admite el backplate como referencia)
     o Hyper3D OmniCraft. En local: ComfyUI con Qwen Image 360 o Flux + LoRA 360.
-  - Backplate en vídeo: Gemini (Veo), ChatGPT (Sora), Runway, Kling o Luma.
+  - Backplate en vídeo: Gemini (Veo), OpenAI Sora, Runway, Kling o Luma.
   - Midjourney o Firefly no garantizan una esfera 360 válida.
 -->
 
