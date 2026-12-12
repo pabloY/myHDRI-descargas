@@ -20,7 +20,8 @@ dos últimas versiones publicadas.
 
 | Versión | Instalador | Portable |
 |---|---|---|
-| **1.3.0** (última) | [Setup-v1.3.0.exe](https://github.com/pabloY/myHDRI-descargas/releases/download/v1.3.0/myHDRI-Setup-v1.3.0.exe) | [v1.3.0-win-x64.zip](https://github.com/pabloY/myHDRI-descargas/releases/download/v1.3.0/myHDRI-v1.3.0-win-x64.zip) |
+| **1.3.1** (última) | [Setup-v1.3.1.exe](https://github.com/pabloY/myHDRI-descargas/releases/download/v1.3.1/myHDRI-Setup-v1.3.1.exe) | [v1.3.1-win-x64.zip](https://github.com/pabloY/myHDRI-descargas/releases/download/v1.3.1/myHDRI-v1.3.1-win-x64.zip) |
+| 1.3.0 | [Setup-v1.3.0.exe](https://github.com/pabloY/myHDRI-descargas/releases/download/v1.3.0/myHDRI-Setup-v1.3.0.exe) | [v1.3.0-win-x64.zip](https://github.com/pabloY/myHDRI-descargas/releases/download/v1.3.0/myHDRI-v1.3.0-win-x64.zip) |
 
 **Requisitos:** Windows 10 u 11 de 64 bits y una tarjeta gráfica con WebGL 2. No hace falta ser
 administrador ni tener conexión. El escalado con IA (Real-ESRGAN) va incluido y se ejecuta en tu tarjeta
