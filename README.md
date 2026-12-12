@@ -57,6 +57,27 @@ Cada versión incluye `SHA256SUMS.txt` con la huella de sus archivos, para compr
    (TIFF sRGB de 16 u 8 bits) y un `LEEME.txt` con los ajustes y cómo cargarlos en 3ds Max + Arnold.
    Tamaño de salida: 4K, Full HD o el que quieras.
 
+## Kit de generación con IA
+
+**[⬇ Descargar el Kit de generación con IA](https://github.com/pabloY/myHDRI-descargas/raw/main/kit/myHDRI-Kit-de-generacion-con-IA.md)**
+
+Es un único prompt para pegar o adjuntar en cualquier IA de chat (Claude, ChatGPT, Gemini…). La IA
+empieza con una encuesta (escena, luz, hora, cámara del backplate, imagen fija o secuencia, fotogramas,
+herramienta de generación…) y después te da los prompts del **entorno 360 equirectangular 2:1** y del
+**backplate**, alineados entre sí y preparados para pasarlos por myHDRI, junto con una lista de
+comprobación y los ajustes orientativos para 3ds Max + Arnold.
+
+**Cómo se usa:** descárgalo y dáselo a una IA de chat (adjunta el archivo o pega su contenido). Esa IA es la
+que te guía: te pregunta, te explica y te escribe los prompts. El chat no crea las imágenes; para eso:
+
+| Qué | IAs que lo hacen de verdad (diciembre de 2026) |
+|---|---|
+| Ejecutar el kit | Cualquier IA de chat actual: Claude, ChatGPT, Gemini, Copilot, Le Chat… |
+| Esfera 360 equirectangular 2:1 | Blockade Labs Skybox AI (hasta 8K, HDRI en planes de pago), Hyper3D OmniCraft (EXR 32 bits) o, en local, ComfyUI con Qwen Image 360 Panorama, Flux + LoRA 360 o HunyuanWorld. ChatGPT sirve para bocetos (~2048×1024). Midjourney, Firefly, Leonardo o Gemini no garantizan un equirect válido: el ejemplo de la acería se hizo con Gemini y la esfera salió en 16:9 estirado, a 640×360 y en GIF de 8 bits. |
+| Backplate fijo | Cualquier generador de imagen fotorrealista. |
+| Backplate en secuencia | Runway, Kling, Veo, Sora, Luma o Wan (imagen a vídeo). |
+| Esfera animada | Sin herramientas fiables todavía: usa una esfera fija. |
+
 ## Creado por
 
 <picture>
