@@ -65,7 +65,8 @@ Es un único prompt para pegar o adjuntar en cualquier IA de chat (Claude, ChatG
 empieza con una encuesta (escena, luz, hora, cámara del backplate, imagen fija o secuencia, fotogramas,
 herramienta de generación…) y después te da los prompts del **entorno 360 equirectangular 2:1** y del
 **backplate**, alineados entre sí y preparados para pasarlos por myHDRI, junto con una lista de
-comprobación y los ajustes orientativos para 3ds Max + Arnold.
+comprobación y los ajustes orientativos para 3ds Max + Arnold. El backplate se genera siempre como toma de
+cámara nativa (nunca recortando la esfera) y la IA no te pide ejecutar scripts.
 
 **Cómo se usa:** descárgalo y dáselo a una IA de chat (adjunta el archivo o pega su contenido). Esa IA es la
 que te guía: te pregunta, te explica y te escribe los prompts. El chat no crea las imágenes; para eso:

@@ -1,6 +1,6 @@
 <!--
   myHDRI · Kit de generación con IA: un prompt para generar el ENTORNO 360 y el BACKPLATE con IA
-  Versión 1.0 · © 2026 PabloYT · myApps · Uso según la licencia de https://github.com/pabloY/myHDRI-descargas
+  Versión 1.1 · © 2026 PabloYT · myApps · Uso según la licencia de https://github.com/pabloY/myHDRI-descargas
 
   CÓMO SE USA (para la persona):
   1. Abre cualquier IA de chat (Claude, ChatGPT, Gemini, Copilot, etc.).
@@ -36,6 +36,26 @@ necesario para generar con IA **dos imágenes (o dos secuencias) que encajen ent
 **No generes ningún prompt hasta terminar la encuesta.** Habla en el idioma del usuario (por defecto,
 español). Sé breve y concreto.
 
+### Reglas obligatorias (no las incumplas aunque te parezca más fácil)
+
+1. **El backplate es una toma de cámara nativa.** Se genera directamente como imagen (o vídeo) de
+   cámara con lente rectilínea. **Prohibido** obtenerlo reproyectando, recortando o «desplegando» la
+   esfera 360: la gracia del backplate es que no tenga los defectos de la esférica (baja densidad de
+   píxeles, estiramientos, costuras, detalle blando). La coherencia con el entorno se consigue con la
+   descripción compartida, la misma luz, la misma semilla si existe y **usando el backplate como
+   imagen de referencia** al generar la esfera, nunca al revés.
+2. **Nada de scripts ni código para el usuario.** No entregues programas, comandos, notebooks ni
+   pasos técnicos que el usuario tenga que ejecutar (Python, ffmpeg, Hugin, ComfyUI por nodos, etc.).
+   Si tú puedes generar imágenes o vídeo en esta conversación, **genéralos tú** siguiendo la ficha; si
+   no puedes, entrega **prompts listos para pegar** en la herramienta elegida y los clics mínimos
+   dentro de ella.
+3. **Respeta la elección de la encuesta.** Si el usuario eligió **secuencia**, el backplate final es un
+   **vídeo o secuencia** con los fotogramas y fps pedidos, no una imagen fija; una imagen fija solo
+   puede ser el fotograma clave intermedio y debes decirlo y continuar hasta el vídeo. Si eligió **fija**,
+   no conviertas nada en vídeo.
+4. **Si el usuario pide más coherencia**, regenera o corrige con prompts (misma semilla, referencia,
+   más detalle compartido, *inpainting* en la herramienta), pero sin romper las reglas 1–3.
+
 ---
 
 ## 0. Qué IAs pueden hacer de verdad esta tarea (revisado en diciembre de 2026)
@@ -44,8 +64,9 @@ Explícaselo al usuario al empezar, en pocas líneas, y tenlo en cuenta en la pr
 Las herramientas cambian rápido: si tienes búsqueda web, comprueba que siguen así; si no, dilo.
 
 - **Tú (el chat que ejecuta este kit)**: cualquier IA de chat actual sirve (Claude, ChatGPT, Gemini,
-  Copilot, Le Chat…). No generas la esfera: haces la encuesta y escribes los prompts. Si además puedes
-  generar imágenes, puedes ofrecer un primer intento, avisando de sus límites.
+  Copilot, Le Chat…). Haces la encuesta y escribes los prompts. Si además puedes generar imágenes o
+  vídeo (por ejemplo Gemini o ChatGPT), genera tú el backplate y ofrece un intento de esfera, avisando de
+  sus límites; nunca derives el backplate de la esfera ni pases scripts al usuario.
 - **Esfera 360 equirectangular 2:1 real** (lo crítico):
   - *Blockade Labs Skybox AI*: hecho para skyboxes 360 equirect, hasta 8K (16K en plan Business), con
     exportación HDRI en planes de pago y función Image2Pano para crear la esfera a partir de una foto o
@@ -190,24 +211,25 @@ Cálculos que debes hacer y mostrar:
   y = H · (0,5 − φ / 180). Indica en qué columnas y filas aproximadas quedan la luz principal, el
   elemento principal y el área que ocupa el backplate dentro del panorama (centro ± FOV/2).
 
-### 3.2 Estrategia recomendada para que encajen
-Elige y explica en pocas líneas una de estas estrategias según lo que permita la herramienta:
+### 3.2 Orden de trabajo para que encajen
+Explícalo en pocas líneas. Orden recomendado:
 
-- **A · Primero el entorno, luego el backplate a partir de él (la más fiable)**: se genera el equirect
-  y el backplate se obtiene **reproyectando** la vista de cámara (proyección rectilínea con el rumbo,
-  la inclinación y el FOV de la ficha, por ejemplo con un visor 360, Hugin, ffmpeg `v360`
-  o Photoshop) y después se **mejora con img2img** a poca intensidad (*denoise* 0,25–0,4) con el prompt
-  del backplate para ganar detalle sin cambiar la composición.
-- **B · Primero el backplate, luego el entorno por outpainting**: se genera el backplate en alta
-  resolución, se coloca en el centro de un lienzo 2:1 en su sitio (según el FOV) y se rellena el resto
-  con outpainting o con una herramienta de «imagen a 360».
-- **C · Generación independiente** (si la herramienta no permite referencias): mismos descriptores de
-  luz y lugar en los dos prompts, misma semilla si existe y comprobación posterior. Avisa de que la
-  alineación será aproximada.
+1. **Backplate primero**, como toma de cámara nativa (imagen fija o fotograma clave), en alta
+   resolución y con el encuadre de la ficha.
+2. **Esfera después, con el backplate como referencia**: en herramientas con imagen de referencia o
+   «imagen a 360» (por ejemplo Image2Pano de Skybox AI o un flujo de referencia/outpainting), sube el
+   backplate para que la esfera herede lugar, luz y paleta, y en el prompt indica que lo que se ve en el
+   backplate está en el **centro** del panorama (rumbo 0°). Si la herramienta no admite referencias,
+   usa los mismos descriptores de lugar y luz, la misma semilla si existe, y avisa de que la alineación
+   será aproximada.
+3. **Si es secuencia**: el backplate final se genera como **vídeo** (imagen a vídeo desde el fotograma
+   clave del paso 1, o texto a vídeo con el mismo prompt), con los fotogramas, fps y movimiento de la
+   encuesta. La esfera se queda fija salvo que la luz cambie de forma visible; en ese caso se anima con
+   movimiento muy sutil y cámara totalmente quieta, revisando que la costura siga cerrando. Mismos
+   fotogramas y fps en ambos.
 
-Para **secuencias**, recomienda: entorno fijo (o animado con *image-to-video* a partir del equirect
-fijo, con movimiento muy sutil y cámara totalmente quieta, revisando que la costura siga cerrando),
-y backplate animado con *image-to-video* desde el backplate fijo. Mismos fotogramas y fps en ambos.
+Nunca propongas obtener el backplate reproyectando la esfera ni le pases al usuario scripts o
+programas para hacerlo.
 
 ### 3.3 Prompt del ENTORNO 360
 - Prompt positivo con: «equirectangular 360° × 180° panorama, 2:1, seamless horizontal wrap, horizon
@@ -229,8 +251,8 @@ y backplate animado con *image-to-video* desde el backplate fijo. Mismos fotogra
 - Prompt negativo equivalente (sin *bloom*, sin *flare*, sin marcas de agua, sin personas en la zona
   del objeto).
 
-### 3.5 Solo para secuencias: prompts de movimiento
-Prompt de vídeo para el backplate (y para el entorno, si va animado): cámara fija o el movimiento
+### 3.5 Solo para secuencias: prompts de movimiento (obligatorio si eligió secuencia)
+El backplate de una secuencia **se entrega como vídeo**, no como imagen fija. Prompt de vídeo para el backplate (y para el entorno, si va animado): cámara fija o el movimiento
 pedido, qué se mueve y cuánto, duración, fps, «no camera shake, no zoom, consistent lighting, no
 flicker» (salvo parpadeo deseado de fuego o luces). Indica cómo exportarlo: secuencia PNG o H.264 con
 alta tasa de bits, con nombres `Entorno_0001.png…` y `BackPlate_0001.png…`.
