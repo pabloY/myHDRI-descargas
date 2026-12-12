@@ -72,7 +72,7 @@ que te guía: te pregunta, te explica y te escribe los prompts. El chat no crea 
 | Qué | IAs que lo hacen de verdad (diciembre de 2026) |
 |---|---|
 | Ejecutar el kit | Cualquier IA de chat actual: Claude, ChatGPT, Gemini, Copilot, Le Chat… |
-| Esfera 360 equirectangular 2:1 | Blockade Labs Skybox AI (hasta 8K, HDRI en planes de pago), Hyper3D OmniCraft (EXR 32 bits) o, en local, ComfyUI con Qwen Image 360 Panorama, Flux + LoRA 360 o HunyuanWorld. ChatGPT sirve para bocetos (~2048×1024). Midjourney, Firefly o Leonardo no garantizan un equirect válido. |
+| Esfera 360 equirectangular 2:1 | Blockade Labs Skybox AI (hasta 8K, HDRI en planes de pago), Hyper3D OmniCraft (EXR 32 bits) o, en local, ComfyUI con Qwen Image 360 Panorama, Flux + LoRA 360 o HunyuanWorld. ChatGPT sirve para bocetos (~2048×1024). Midjourney, Firefly, Leonardo o Gemini no garantizan un equirect válido: el ejemplo de la acería se hizo con Gemini y la esfera salió en 16:9 estirado, a 640×360 y en GIF de 8 bits. |
 | Backplate fijo | Cualquier generador de imagen fotorrealista. |
 | Backplate en secuencia | Runway, Kling, Veo, Sora, Luma o Wan (imagen a vídeo). |
 | Esfera animada | Sin herramientas fiables todavía: usa una esfera fija. |

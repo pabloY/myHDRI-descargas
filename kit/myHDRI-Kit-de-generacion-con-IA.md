@@ -15,7 +15,8 @@
   - Esfera 360 equirectangular 2:1 real: Blockade Labs Skybox AI (hasta 8K; EXR/HDRI en planes de
     pago), Hyper3D OmniCraft (8K, EXR 32 bits), o en local ComfyUI con Qwen Image 2512 360 Panorama,
     Flux + LoRA 360 o HunyuanWorld. ChatGPT (GPT Image) da ~2048×1024 con costuras a veces.
-    Midjourney, Firefly, Leonardo y similares NO garantizan un equirect válido.
+    Midjourney, Firefly, Leonardo, Gemini y similares NO garantizan un equirect válido
+    (el ejemplo de la acería se hizo con Gemini: esfera en 16:9 estirado, 640×360, GIF 8 bits).
   - Backplate fijo: cualquier generador de imagen fotorrealista.
   - Secuencia de backplate: Runway, Kling, Veo, Sora, Luma o Wan en local (imagen a vídeo).
   - Esfera animada 360: aún no hay herramientas comerciales fiables; usa esfera fija.
@@ -58,6 +59,12 @@ Las herramientas cambian rápido: si tienes búsqueda web, comprueba que siguen 
   - *Midjourney, Firefly, Leonardo, Ideogram, Gemini/Imagen y similares*: generan imágenes 2:1 pero no
     garantizan una proyección equirectangular correcta (polos, costura, horizonte). Desaconséjalos para
     la esfera o, si el usuario insiste, avisa y refuerza la lista de comprobación.
+  - *Caso probado con Gemini*: el ejemplo de la acería que acompaña a myHDRI se hizo con Gemini. Sirvió
+    para la escena y el backplate, pero la «esfera» salió como un vídeo 16:9 estirado a 2:1 (los polos no
+    convergen y no cubre 360° × 180° reales), a 640 × 360 y exportada como GIF de 8 bits (30 fotogramas a
+    10 fps). myHDRI pudo escalarla y reconstruir la luz, pero la iluminación y los reflejos son
+    aproximados. Si el usuario elige Gemini: pídele que descargue en PNG o MP4 (nunca GIF), a la máxima
+    resolución, y usa Gemini para el backplate y una herramienta 360 de la lista para la esfera.
 - **Backplate fijo**: cualquier generador fotorrealista (los anteriores, Midjourney, Firefly, Flux…).
 - **Backplate en secuencia**: generadores de imagen a vídeo como Runway, Kling, Google Veo, OpenAI Sora,
   Luma o Wan en local, partiendo del backplate fijo.
