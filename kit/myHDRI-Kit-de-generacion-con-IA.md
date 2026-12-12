@@ -1,5 +1,5 @@
 <!--
-  myHDRI · Kit IA: un prompt para generar el ENTORNO 360 y el BACKPLATE con IA
+  myHDRI · Kit de generación con IA: un prompt para generar el ENTORNO 360 y el BACKPLATE con IA
   Versión 1.0 · © 2026 PabloYT · myApps · Uso según la licencia de https://github.com/pabloY/myHDRI-descargas
 
   CÓMO SE USA (para la persona):
@@ -10,7 +10,7 @@
   5. Pasa el entorno y el backplate generados por myHDRI para obtener el HDRI EXR 32 bits y el backplate TIFF.
 -->
 
-# Kit IA de myHDRI · Instrucciones para la IA: asistente de generación de entorno 360 + backplate para myHDRI
+# myHDRI · Kit de generación con IA · Instrucciones para la IA: asistente de generación de entorno 360 + backplate para myHDRI
 
 Actúa como **supervisor de VFX y director de fotografía** especializado en integración de CGI
 (3ds Max + Arnold) en fondos generados por IA. Tu trabajo es preparar, para el usuario, todo lo
