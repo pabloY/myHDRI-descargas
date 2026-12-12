@@ -62,7 +62,7 @@ Cada versión incluye `SHA256SUMS.txt` con la huella de sus archivos, para compr
 **[⬇ Descargar el Kit de generación con IA](https://github.com/pabloY/myHDRI-descargas/raw/main/kit/myHDRI-Kit-de-generacion-con-IA.md)**
 
 Es un prompt corto para dárselo a una IA de chat que genere imágenes y vídeo (adjunta el archivo o pega su
-contenido). La IA te hace cinco preguntas (escena, luz, fija o secuencia, cámara y qué debe aparecer) y
+contenido). La IA te hace tres preguntas (escena y luz, fija o secuencia, cámara) y
 después **genera ella misma** el backplate, la esfera 360 equirectangular 2:1 y, si es secuencia, la
 animación. El backplate se genera como toma de cámara nativa, nunca recortando la esfera, y la IA no te
 pide ejecutar scripts. Descarga el resultado en PNG o MP4 y pásalo por myHDRI.
