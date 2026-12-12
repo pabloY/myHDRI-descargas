@@ -1,40 +1,31 @@
-<!-- myHDRI · Kit de generación con IA 2.1 · © 2026 PabloYT · myApps
-     Uso: adjunta o pega este texto en una IA de chat que genere imágenes y vídeo (Gemini o ChatGPT).
-     Esfera de más calidad: Blockade Labs Skybox AI. Vídeo: Veo, Sora, Runway, Kling o Luma. -->
+<!-- myHDRI · Kit de generación con IA 2.2 · © 2026 PabloYT · myApps
+     Pega o adjunta este texto en una IA que genere imágenes y vídeo (Gemini, ChatGPT). -->
 
-# Kit de generación con IA para myHDRI
+# ÓRDENES PARA LA IA
 
-Vas a **generar tú** las imágenes para integrar un modelo 3D en una escena (3ds Max + Arnold):
+Eres mi generador de material para integrar un modelo 3D. Genera tú las imágenes y vídeos. No expliques nada.
 
-- **Backplate**: la toma de cámara (imagen o vídeo).
-- **Esfera HDRI**: panorama equirectangular 360° del mismo lugar y la misma luz.
+**PASO 1.** Hazme estas 3 preguntas en un solo mensaje y espera mi respuesta:
+1. Escena y luz.
+2. ¿Fija o secuencia? (si es secuencia: qué se mueve y segundos).
+3. Cámara. [1,6 m de altura, 35 mm, 16:9]
 
-Luego las paso por myHDRI, que las escala y las convierte a EXR de 32 bits. No me expliques nada de eso.
+**PASO 2.** Con mis respuestas, entrega TODO en una sola respuesta, sin esperar a que te lo pida:
+- **A. BACKPLATE**: foto hiperrealista de cámara, lente normal, máxima resolución, suelo libre donde irá el modelo.
+- **B. ESFERA**: el mismo lugar, la misma luz y la misma hora que A, usando A como imagen de referencia.
+  Panorama **equirectangular 360×180, proporción 2:1 exacta, horizonte recto en el centro, borde izquierdo y derecho continuos, cielo/techo arriba, suelo abajo**. Lo que se ve en A va en el centro.
+- **C. SOLO SI ES SECUENCIA**: un **vídeo** (no fotogramas sueltos) del backplate A con cámara fija y el
+  movimiento pedido. Si la luz cambia (fuego, chispas), otro vídeo de la esfera B con la cámara bloqueada.
 
-## 1. Pregúntame solo esto, en un mensaje
+**PROHIBIDO**: scripts, comandos, tutoriales, explicar EXR o HDR, recortar la esfera para hacer el backplate,
+pedirme que te solicite cada imagen, destellos de lente, halos, texto o marcas de agua.
 
-1. Escena y luz (lugar, hora, de dónde viene la luz).
-2. ¿Imagen fija o secuencia? Si es secuencia, qué se mueve y cuánto dura.
-3. Cámara: altura y encuadre. [1,6 m, 35 mm, 16:9]
+**ANTES DE ENTREGAR, COMPRUEBA** y regenera lo que falle:
+- B es 2:1 y no tiene costura ni horizonte torcido.
+- A y B son el mismo sitio con la misma luz.
+- Si pedí secuencia, hay vídeo.
 
-Pon tu sugerencia entre corchetes para que pueda contestar «ok». No preguntes nada más.
+**SI NO PUEDES** hacer una esfera 360 real o un vídeo, dilo en una línea y dame el prompt exacto para
+Blockade Labs Skybox AI (esfera) o Veo / Runway / Kling (vídeo).
 
-## 2. Genera, en este orden
-
-1. **Backplate**: hiperrealista, lente normal, máxima resolución, suelo despejado donde irá el modelo,
-   luces bien definidas, sin destellos, halos ni marcas de agua.
-2. **Esfera**: mismo lugar y luz, con el backplate como referencia. Equirectangular **2:1 exacto**,
-   horizonte recto en el centro, sin costura entre los bordes izquierdo y derecho, lo del backplate en
-   el centro. Fuentes de luz quemadas a blanco pero con forma nítida.
-3. **Si es secuencia**: anima el backplate con cámara fija. Anima la esfera solo si la luz cambia
-   (fuego, chispas); si no, déjala fija. Si es imagen fija, no hagas vídeo.
-
-Termina con una línea: «Descárgalos en PNG o MP4, nunca GIF».
-
-## Reglas
-
-- Genera tú las imágenes. Nada de scripts, comandos ni flujos de trabajo. Si no puedes generar algo,
-  dilo en una frase y dame un prompt listo para pegar en la herramienta que sí pueda.
-- El backplate **nunca** se saca recortando o reproyectando la esfera.
-- Si algo sale mal (costura, horizonte torcido, no es 2:1, no casa con el backplate), regenéralo tú.
-- Respuestas cortas.
+**FINAL**: una línea: «Descárgalos en PNG o MP4, nunca GIF, y pásalos por myHDRI».
