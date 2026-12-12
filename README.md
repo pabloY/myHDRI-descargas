@@ -56,6 +56,16 @@ Cada versión incluye `SHA256SUMS.txt` con la huella de sus archivos, para compr
    (TIFF sRGB de 16 u 8 bits) y un `LEEME.txt` con los ajustes y cómo cargarlos en 3ds Max + Arnold.
    Tamaño de salida: 4K, Full HD o el que quieras.
 
+## Kit IA: genera el entorno y el backplate con IA
+
+**[⬇ Descargar el Kit IA (myHDRI-Kit-IA.md)](https://github.com/pabloY/myHDRI-descargas/raw/main/kit/myHDRI-Kit-IA.md)**
+
+Es un único prompt para pegar o adjuntar en cualquier IA de chat (Claude, ChatGPT, Gemini…). La IA
+empieza con una encuesta (escena, luz, hora, cámara del backplate, imagen fija o secuencia, fotogramas,
+herramienta de generación…) y después te da los prompts del **entorno 360 equirectangular 2:1** y del
+**backplate**, alineados entre sí y preparados para pasarlos por myHDRI, junto con una lista de
+comprobación y los ajustes orientativos para 3ds Max + Arnold.
+
 ## Creado por
 
 <picture>
