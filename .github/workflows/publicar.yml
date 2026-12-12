@@ -1,0 +1,36 @@
+# Publica una versión: se sube una rama "publicar/vX.Y.Z" con los archivos troceados en paquete/
+# (GitHub no admite archivos de más de 100 MB en git). Este workflow los une, comprueba las huellas
+# SHA-256, crea la release con sus Assets y borra la rama.
+name: Publicar versión
+on:
+  push:
+    branches: ['publicar/**']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unir archivos y comprobar huellas
+        working-directory: paquete
+        run: |
+          set -e
+          while read -r sum name; do
+            cat "$name".part* > "$name"
+            rm "$name".part*
+          done < SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          ls -la
+      - name: Crear release
+        working-directory: paquete
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          V=$(cat VERSION)
+          files=$(awk '{print $2}' SHA256SUMS.txt)
+          gh release create "v$V" $files SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target main \
+            --title "myHDRI $V" --notes-file NOTAS.md --latest
+      - name: Borrar la rama temporal
+        run: git push origin --delete "$GITHUB_REF_NAME"
